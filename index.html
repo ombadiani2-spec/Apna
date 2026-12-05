@@ -1057,6 +1057,17 @@ window.addEventListener("error",function(event){
 
 console.log("APNA Version 2.1 is ready.");
 </script>
+ 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("APNA Service Worker registered"))
+      .catch(error => console.error("Service Worker error:", error));
+  });
+}
+</script>
+ 
 
 </body>
 </html>
