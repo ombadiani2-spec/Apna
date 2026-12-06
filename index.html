@@ -1,1074 +1,453 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <link rel="manifest" href="./
-  manifest.json">
-<meta name="theme-color" content="#172554">
-<meta name="apple-mobile-web-app-capable" content="yes"> 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APNA | Everything in One Place</title>
-
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-
-<style>
-:root{
-  --navy:#172554;
-  --navy2:#1e3a8a;
-  --teal:#14b8a6;
-  --bg:#f8fafc;
-  --white:#ffffff;
-  --text:#172033;
-  --muted:#64748b;
-  --border:#e2e8f0;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-header{
-  background:var(--navy);
-  color:white;
-  padding:16px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
-.logo{font-size:27px;font-weight:800;letter-spacing:1px}
-.logo span{color:var(--teal)}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav button{
-  background:transparent;color:white;border:0;
-  padding:9px 12px;border-radius:8px;cursor:pointer;
-}
-nav button:hover,nav button.active{background:#ffffff25}
-main{max-width:1100px;margin:auto;padding:25px 16px}
-section{display:none}
-section.active{display:block}
-.hero{
-  background:linear-gradient(135deg,var(--navy),var(--navy2));
-  color:white;padding:38px 24px;border-radius:20px;
-  text-align:center;margin-bottom:24px;
-}
-.hero h1{font-size:36px;margin:0 0 12px}
-.hero p{color:#dbeafe;line-height:1.6}
-.card{
-  background:white;border:1px solid var(--border);
-  padding:20px;border-radius:15px;margin-bottom:16px;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:15px;
-}
-.tile{
-  background:white;border:1px solid var(--border);
-  border-radius:14px;padding:20px;cursor:pointer;
-  transition:.2s;
-}
-.tile:hover{border-color:var(--teal);transform:translateY(-2px)}
-.tile .emoji{font-size:30px}
-h2{color:var(--navy)}
-h3{margin-top:8px}
-p{line-height:1.6}
-.muted{color:var(--muted);font-size:14px}
-input,textarea,select{
-  width:100%;padding:13px;border:1px solid #cbd5e1;
-  border-radius:9px;font-size:15px;margin:7px 0;
-  background:white;color:var(--text);
-}
-textarea{min-height:100px;resize:vertical}
-button.primary{
-  background:var(--navy);color:white;border:0;
-  border-radius:9px;padding:12px 19px;
-  cursor:pointer;font-size:15px;
-}
-button.secondary{
-  background:#e2e8f0;color:var(--navy);border:0;
-  border-radius:9px;padding:11px 16px;cursor:pointer;
-}
-button:disabled{opacity:.5;cursor:not-allowed}
-.answer{
-  background:#f0fdfa;border-left:4px solid var(--teal);
-  padding:16px;border-radius:8px;margin-top:15px;
-  white-space:pre-wrap;line-height:1.7;
-}
-#chatMessages{
-  min-height:120px;max-height:420px;overflow-y:auto;
-  padding:10px;background:#f8fafc;border-radius:10px;
-}
-.message{padding:12px;margin:9px 0;border-radius:10px;white-space:pre-wrap}
-.user{background:#dbeafe;margin-left:12%}
-.bot{background:#f0fdfa;margin-right:8%}
-.status{font-size:13px;color:var(--muted);margin-top:8px}
-img.preview{
-  max-width:100%;max-height:300px;object-fit:contain;
-  display:block;margin:12px auto;border-radius:10px;
-}
-footer{text-align:center;padding:25px;color:var(--muted)}
-.small{font-size:13px}
-.hidden{display:none!important}
-@media(max-width:600px){
- header{padding:14px}
- nav{width:100%}
- nav button{font-size:12px;padding:8px}
- .hero h1{font-size:27px}
- main{padding:16px 12px}
-}
-</style>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#172554">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="APNA brings learning, food ideas, everyday tools and helpful information together in one place.">
+  <title>APNA | Everything in One Place</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <style>
+    :root{
+      --navy:#172554;--navy2:#203b78;--teal:#14b8a6;--teal-dark:#0f9488;
+      --ink:#182235;--muted:#667085;--paper:#f7f8fb;--white:#fff;
+      --line:#e7eaf0;--soft:#edf8f7;--shadow:0 18px 50px rgba(23,37,84,.09);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(231,234,240,.9)}
+    .header-inner{max-width:1240px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:25px;font-weight:900;letter-spacing:-1.4px;text-decoration:none}
+    .brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,var(--navy),#3152a0);display:grid;place-items:center;color:white;font-size:17px;box-shadow:0 7px 18px #17255430}
+    .brand span:last-child{color:var(--teal)}
+    .nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+    .nav button{border:0;background:transparent;color:#596579;padding:10px 12px;border-radius:999px;font-size:13px;font-weight:650;transition:.2s}
+    .nav button:hover,.nav button.active{background:#edf2ff;color:var(--navy)}
+    main{max-width:1240px;margin:auto;padding:30px 24px 70px}
+    section{display:none;animation:fadeUp .35s ease}
+    section.active{display:block}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--teal-dark)}
+    .hero{position:relative;overflow:hidden;min-height:410px;border-radius:30px;padding:clamp(32px,6vw,76px);display:flex;align-items:center;background:linear-gradient(112deg,#111f49 0%,#1b3470 55%,#0c7778 100%);color:white;box-shadow:var(--shadow);margin-bottom:38px}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+    .hero:before{width:460px;height:460px;right:-110px;top:-190px;border:1px solid #ffffff25;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff06}
+    .hero:after{width:280px;height:280px;right:12%;bottom:-210px;background:#14b8a620;filter:blur(4px)}
+    .hero-content{position:relative;z-index:1;max-width:650px}
+    .hero .eyebrow{color:#8de7dc}
+    .hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-3px;margin:18px 0 18px;font-weight:850}
+    .hero h1 em{font-style:normal;color:#73e0d2}
+    .hero p{max-width:550px;color:#e0e8fb;font-size:17px;line-height:1.75;margin:0 0 28px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{border:0;border-radius:999px;padding:13px 21px;font-weight:750;font-size:14px;transition:transform .2s,box-shadow .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--teal);color:#062e32;box-shadow:0 9px 24px #14b8a638}
+    .btn-primary:hover{background:#42d3c3}
+    .btn-light{background:white;color:var(--navy)}
+    .btn-soft{background:#edf2ff;color:var(--navy)}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 18px}
+    .section-heading h2{margin:5px 0 0;font-size:clamp(25px,3vw,34px);letter-spacing:-1.2px;color:var(--navy)}
+    .section-heading p{margin:0;color:var(--muted);font-size:14px}
+    .feature-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .feature-card{position:relative;min-height:205px;border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:white;text-align:left;overflow:hidden;box-shadow:0 5px 18px rgba(23,37,84,.025);transition:.25s}
+    .feature-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c8d7ee}
+    .feature-card:nth-child(1),.feature-card:nth-child(2){grid-column:span 6}
+    .feature-card:nth-child(n+3){grid-column:span 4}
+    .feature-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#eef2ff;font-size:24px;margin-bottom:22px}
+    .feature-card:nth-child(2) .feature-icon,.feature-card:nth-child(5) .feature-icon{background:#e9faf7}
+    .feature-card h3{margin:0 0 8px;color:var(--navy);font-size:19px;letter-spacing:-.4px}
+    .feature-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;max-width:340px}
+    .feature-arrow{position:absolute;right:22px;bottom:22px;color:var(--teal-dark);font-size:22px}
+    .strip{margin-top:24px;padding:24px 28px;border-radius:22px;background:#eaf5f4;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .strip h3{margin:0 0 5px;color:var(--navy);font-size:19px}.strip p{margin:0;color:#536777;font-size:13px}
+    .page-intro{padding:28px 0 20px}.page-intro h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;color:var(--navy);margin:8px 0}.page-intro p{color:var(--muted);margin:0}
+    .card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,28px);margin-bottom:18px;box-shadow:0 6px 24px rgba(23,37,84,.035)}
+    .card h2,.card h3{color:var(--navy);margin-top:0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+    .tile{background:white;border:1px solid var(--line);border-radius:19px;padding:22px;cursor:pointer;transition:.22s;min-height:145px}
+    .tile:hover{border-color:#9bded7;transform:translateY(-4px);box-shadow:var(--shadow)}
+    .tile .emoji{font-size:28px;margin-bottom:14px}.tile h3{margin:0 0 7px;color:var(--navy)}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    .muted{color:var(--muted);font-size:14px;line-height:1.65}
+    label{display:block;font-weight:700;font-size:13px;color:#39465a;margin:14px 0 6px}
+    input,textarea,select{width:100%;padding:13px 14px;border:1px solid #d8deea;border-radius:12px;font-size:15px;background:#fff;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}
+    input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #14b8a61c}
+    textarea{min-height:115px;resize:vertical;line-height:1.55}
+    .button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .answer{background:#effaf8;border:1px solid #ccefe9;border-left:4px solid var(--teal);padding:16px;border-radius:13px;margin-top:15px;white-space:pre-wrap;line-height:1.7}
+    #chatMessages{min-height:125px;max-height:430px;overflow-y:auto;padding:12px;background:#f7f9fc;border-radius:15px}
+    .message{padding:13px 15px;margin:9px 0;border-radius:15px;white-space:pre-wrap;line-height:1.6;font-size:14px}
+    .message.user{background:#e9efff;margin-left:10%;border-bottom-right-radius:5px}
+    .message.bot{background:#eaf8f5;margin-right:8%;border-bottom-left-radius:5px}
+    .status{font-size:13px;color:var(--muted);margin-top:9px;min-height:18px}
+    img.preview{max-width:100%;max-height:300px;object-fit:contain;display:block;margin:12px auto;border-radius:14px}
+    .small{font-size:12px}.hidden{display:none!important}
+    .footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;background:white;color:var(--muted);font-size:13px}
+    .footer strong{color:var(--navy);letter-spacing:1px}
+    .pill{display:inline-flex;align-items:center;gap:7px;background:#eaf8f5;color:#087d73;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+    @media(max-width:850px){
+      .header-inner{align-items:flex-start;flex-direction:column;gap:10px}
+      .nav{justify-content:flex-start;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+      .nav button{white-space:nowrap}
+      .feature-card:nth-child(n){grid-column:span 6}
+    }
+    @media(max-width:560px){
+      main{padding:18px 14px 50px}.header-inner{padding:12px 15px}.brand{font-size:23px}
+      .hero{min-height:390px;padding:30px 23px;border-radius:23px}.hero h1{letter-spacing:-2px}
+      .hero p{font-size:15px}.section-heading{align-items:flex-start;flex-direction:column}
+      .feature-card:nth-child(n){grid-column:span 12;min-height:170px}
+      .strip{align-items:flex-start;flex-direction:column;padding:22px}
+      .card{border-radius:18px}
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">APNA<span>.</span></div>
-  <nav>
-    <button class="active" type="button" onclick="showSection('home',this)">Home</button>
-    <button type="button" onclick="showSection('ask',this)">Ask AI</button>
-    <button type="button" onclick="showSection('education',this)">Education</button>
-    <button type="button" onclick="showSection('food',this)">Food</button>
-    <button type="button" onclick="showSection('life',this)">Everyday Life</button>
-    <button type="button" onclick="showSection('finance',this)">Finance</button>
-    <button type="button" onclick="showSection('doubt',this)">Doubt Cam</button>
-    <button type="button" onclick="showSection('activity',this)">My Activity</button>
-  </nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#" onclick="showSection('home');return false;"><span class="brand-mark">A</span> APNA<span>.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" type="button" onclick="showSection('home',this)">Home</button>
+      <button type="button" onclick="showSection('ask',this)">Ask APNA</button>
+      <button type="button" onclick="showSection('education',this)">Education</button>
+      <button type="button" onclick="showSection('food',this)">Food</button>
+      <button type="button" onclick="showSection('life',this)">Everyday Life</button>
+      <button type="button" onclick="showSection('finance',this)">Finance</button>
+      <button type="button" onclick="showSection('doubt',this)">Doubt Cam</button>
+      <button type="button" onclick="showSection('activity',this)">Activity</button>
+    </nav>
+  </div>
 </header>
 
 <main>
+  <section id="home" class="active">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">One platform. Many possibilities.</div>
+        <h1>Make everyday<br>life a little <em>easier.</em></h1>
+        <p>Learn something new, explore useful ideas and find help with everyday tasks — all in one place.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" onclick="showSection('ask')">Explore APNA&nbsp; ↗</button>
+          <button class="btn btn-light" type="button" onclick="showSection('education')">Discover learning</button>
+        </div>
+      </div>
+    </div>
 
-<!-- HOME -->
-<section id="home" class="active">
-  <div class="hero">
-    <h1>Welcome to APNA</h1>
-    <p>One place to learn, plan and solve everyday tasks.</p>
-    <button class="primary" type="button" onclick="showSection('ask')">Ask APNA</button>
-  </div>
+    <div class="section-heading">
+      <div><div class="eyebrow">Explore the platform</div><h2>Everything you need, together.</h2></div>
+      <p>Choose a space to get started.</p>
+    </div>
+    <div class="feature-grid">
+      <button class="feature-card" type="button" onclick="showSection('ask')">
+        <div class="feature-icon">✦</div><h3>Ask APNA</h3><p>Ask questions and explore information in English, Gujarati or Hindi.</p><span class="feature-arrow">↗</span>
+      </button>
+      <button class="feature-card" type="button" onclick="showSection('education')">
+        <div class="feature-icon">▤</div><h3>Education</h3><p>Explore science, mathematics, exam preparation and career basics.</p><span class="feature-arrow">↗</span>
+      </button>
+      <button class="feature-card" type="button" onclick="showSection('food')">
+        <div class="feature-icon">♧</div><h3>Food</h3><p>Find easy food ideas, recipes and simple meal-planning inspiration.</p><span class="feature-arrow">↗</span>
+      </button>
+      <button class="feature-card" type="button" onclick="showSection('life')">
+        <div class="feature-icon">⌘</div><h3>Everyday Life</h3><p>Understand technology, online safety and practical daily topics.</p><span class="feature-arrow">↗</span>
+      </button>
+      <button class="feature-card" type="button" onclick="showSection('finance')">
+        <div class="feature-icon">◈</div><h3>Personal Finance</h3><p>Learn the basics of saving, budgeting, banking and expenses.</p><span class="feature-arrow">↗</span>
+      </button>
+      <button class="feature-card" type="button" onclick="showSection('doubt')">
+        <div class="feature-icon">▧</div><h3>Doubt Cam</h3><p>Choose a picture and extract readable text with OCR.</p><span class="feature-arrow">↗</span>
+      </button>
+    </div>
+    <div class="strip">
+      <div><h3>Your recent questions, in one place.</h3><p>Revisit your saved question history whenever you need it.</p></div>
+      <button class="btn btn-soft" type="button" onclick="showSection('activity')">View my activity&nbsp; →</button>
+    </div>
+  </section>
 
-  <div class="grid">
-    <div class="tile" onclick="showSection('ask')">
-      <div class="emoji">🤖</div>
-      <h3>Ask APNA</h3>
-      <p class="muted">Ask questions and explore information.</p>
+  <section id="ask">
+    <div class="page-intro"><span class="pill">✦ APNA assistant</span><h1>What would you like to know?</h1><p>Ask a question in English, Gujarati or Hindi.</p></div>
+    <div class="card">
+      <label for="language">Answer language</label>
+      <select id="language"><option value="en">English</option><option value="gu">Gujarati</option><option value="hi">Hindi</option></select>
+      <label for="question">Your question</label>
+      <textarea id="question" placeholder="Type your question here..."></textarea>
+      <div class="button-row"><button class="btn btn-primary" id="askButton" type="button" onclick="sendChat()">Ask question&nbsp; ↗</button><button class="btn btn-soft" type="button" onclick="clearChat()">Clear conversation</button></div>
+      <div class="status" id="searchStatus" aria-live="polite"></div>
     </div>
-    <div class="tile" onclick="showSection('education')">
-      <div class="emoji">📚</div>
-      <h3>Education</h3>
-      <p class="muted">Learning, exams and career basics.</p>
-    </div>
-    <div class="tile" onclick="showSection('food')">
-      <div class="emoji">🍽️</div>
-      <h3>Food</h3>
-      <p class="muted">Food ideas and simple recipes.</p>
-    </div>
-    <div class="tile" onclick="showSection('life')">
-      <div class="emoji">🌍</div>
-      <h3>Everyday Life</h3>
-      <p class="muted">Technology and daily knowledge.</p>
-    </div>
-    <div class="tile" onclick="showSection('finance')">
-      <div class="emoji">💰</div>
-      <h3>Personal Finance</h3>
-      <p class="muted">Budgeting, saving and money basics.</p>
-    </div>
-    <div class="tile" onclick="showSection('doubt')">
-      <div class="emoji">📷</div>
-      <h3>Doubt Cam</h3>
-      <p class="muted">Extract text from a picture.</p>
-    </div>
-    <div class="tile" onclick="showSection('activity')">
-      <div class="emoji">🕘</div>
-      <h3>My Activity</h3>
-      <p class="muted">See your recent questions.</p>
-    </div>
-  </div>
-</section>
+    <div class="card"><h3>Conversation</h3><div id="chatMessages"><div class="message bot">Hello! I'm APNA. What would you like to learn today?</div></div></div>
+  </section>
 
-<!-- ASK -->
-<section id="ask">
-  <div class="card">
-    <h2>🤖 Ask APNA</h2>
-    <p class="muted">Ask a question in English, Gujarati or Hindi.</p>
+  <section id="education">
+    <div class="page-intro"><div class="eyebrow">Learn and grow</div><h1>Education</h1><p>Explore learning topics and build your knowledge step by step.</p></div>
+    <div class="grid">
+      <div class="tile" onclick="askTopic('What is photosynthesis?')"><div class="emoji">🌱</div><h3>Science</h3><p>Explore the world of science and nature.</p></div>
+      <div class="tile" onclick="askTopic('How can I prepare for an examination?')"><div class="emoji">📝</div><h3>Exam Preparation</h3><p>Study tips and preparation basics.</p></div>
+      <div class="tile" onclick="askTopic('What is mathematics?')"><div class="emoji">➗</div><h3>Mathematics</h3><p>Understand numbers and everyday maths.</p></div>
+      <div class="tile" onclick="askTopic('What are some career options after school?')"><div class="emoji">🎓</div><h3>Career Guidance</h3><p>Explore education and career pathways.</p></div>
+    </div>
+  </section>
 
-    <label for="language">Answer language</label>
-    <select id="language">
-      <option value="en">English</option>
-      <option value="gu">Gujarati</option>
-      <option value="hi">Hindi</option>
-    </select>
+  <section id="food">
+    <div class="page-intro"><div class="eyebrow">Ideas for every day</div><h1>Food</h1><p>Discover simple food ideas and inspiration for your meals.</p></div>
+    <div class="grid">
+      <div class="tile" onclick="askTopic('Suggest some easy breakfast ideas.')"><div class="emoji">🥪</div><h3>Breakfast Ideas</h3><p>Simple ways to start the day.</p></div>
+      <div class="tile" onclick="askTopic('Suggest some easy lunchbox ideas.')"><div class="emoji">🍱</div><h3>Lunchbox Ideas</h3><p>Convenient meal inspiration.</p></div>
+      <div class="tile" onclick="askTopic('How do I make simple vegetable pasta?')"><div class="emoji">🍝</div><h3>Recipes</h3><p>Explore easy recipes and cooking basics.</p></div>
+      <div class="tile" onclick="askTopic('Help me plan a balanced weekly meal plan.')"><div class="emoji">🥗</div><h3>Meal Planning</h3><p>Organise ideas for the week.</p></div>
+    </div>
+  </section>
 
-    <textarea id="question" placeholder="Type your question here..."></textarea>
-    <button class="primary" id="askButton" type="button" onclick="sendChat()">Ask Question</button>
-    <button class="secondary" type="button" onclick="clearChat()">Clear</button>
-    <div class="status" id="searchStatus" aria-live="polite"></div>
-  </div>
+  <section id="life">
+    <div class="page-intro"><div class="eyebrow">Useful everyday knowledge</div><h1>Everyday Life</h1><p>Explore practical topics that help you navigate the digital and daily world.</p></div>
+    <div class="grid">
+      <div class="tile" onclick="askTopic('How does the internet work?')"><div class="emoji">🌐</div><h3>Internet</h3><p>Understand how the connected world works.</p></div>
+      <div class="tile" onclick="askTopic('How can I stay safe online?')"><div class="emoji">🔐</div><h3>Online Safety</h3><p>Learn useful digital safety habits.</p></div>
+      <div class="tile" onclick="askTopic('What is artificial intelligence?')"><div class="emoji">🤖</div><h3>Artificial Intelligence</h3><p>Discover the basics of AI.</p></div>
+      <div class="tile" onclick="askTopic('What is a daily routine?')"><div class="emoji">📅</div><h3>Daily Routine</h3><p>Learn about planning your day.</p></div>
+    </div>
+  </section>
 
-  <div class="card">
-    <h3>Conversation</h3>
-    <div id="chatMessages">
-      <div class="message bot">Hello! I'm APNA. What would you like to learn today?</div>
+  <section id="finance">
+    <div class="page-intro"><div class="eyebrow">Money basics</div><h1>Personal Finance</h1><p>Learn useful money-management concepts at your own pace.</p></div>
+    <div class="grid">
+      <div class="tile" onclick="askTopic('How can I save my money at age 20?')"><div class="emoji">🐷</div><h3>Saving Money</h3><p>Build practical saving habits.</p></div>
+      <div class="tile" onclick="askTopic('How do I create a monthly budget?')"><div class="emoji">📊</div><h3>Budgeting</h3><p>Plan income and expenses.</p></div>
+      <div class="tile" onclick="askTopic('What is an emergency fund?')"><div class="emoji">🛟</div><h3>Emergency Fund</h3><p>Understand savings for unexpected needs.</p></div>
+      <div class="tile" onclick="askTopic('What is compound interest?')"><div class="emoji">📈</div><h3>Compound Interest</h3><p>Learn how interest can build over time.</p></div>
+      <div class="tile" onclick="askTopic('What is a bank savings account?')"><div class="emoji">🏦</div><h3>Banking Basics</h3><p>Understand common bank accounts.</p></div>
+      <div class="tile" onclick="askTopic('How can I track my monthly expenses?')"><div class="emoji">🧾</div><h3>Expenses</h3><p>Keep track of everyday spending.</p></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- EDUCATION -->
-<section id="education">
-  <h2>📚 Education</h2>
-  <div class="grid">
-    <div class="tile" onclick="askTopic('What is photosynthesis?')">
-      <div class="emoji">🌱</div><h3>Science</h3>
+  <section id="doubt">
+    <div class="page-intro"><div class="eyebrow">Picture to text</div><h1>APNA Doubt Cam</h1><p>Extract readable text from an image, then send it to Ask APNA.</p></div>
+    <div class="card">
+      <label for="problemType">Question type</label>
+      <select id="problemType"><option>Printed questions</option><option>Mathematics equations</option><option>Scanned documents</option><option>Diagrams and charts</option><option>Handwritten questions</option></select>
+      <label for="ocrLanguage">Image language</label>
+      <select id="ocrLanguage"><option value="eng">English</option><option value="guj">Gujarati</option><option value="hin">Hindi</option><option value="eng+guj+hin">English + Gujarati + Hindi</option></select>
+      <label for="imageInput">Choose an image</label><input type="file" id="imageInput" accept="image/*">
+      <img id="imagePreview" class="preview hidden" alt="Selected image preview">
+      <div class="button-row"><button class="btn btn-primary" id="ocrButton" type="button" onclick="runOCR()">Extract text</button></div>
+      <div id="ocrStatus" class="status" aria-live="polite"></div>
+      <label for="ocrResult">Extracted text</label><textarea id="ocrResult" placeholder="Extracted text will appear here..."></textarea>
+      <button class="btn btn-primary" type="button" onclick="askExtractedText()">Ask APNA&nbsp; ↗</button>
     </div>
-    <div class="tile" onclick="askTopic('How can I prepare for an examination?')">
-      <div class="emoji">📝</div><h3>Exam Preparation</h3>
-    </div>
-    <div class="tile" onclick="askTopic('What is mathematics?')">
-      <div class="emoji">➗</div><h3>Mathematics</h3>
-    </div>
-    <div class="tile" onclick="askTopic('What are some career options after school?')">
-      <div class="emoji">🎓</div><h3>Career Guidance</h3>
-    </div>
-  </div>
-</section>
+    <div class="card"><p class="muted"><strong>Note:</strong> OCR reads text from pictures. It may not correctly understand every handwritten question, equation, diagram or chart. Check the extracted text before asking APNA.</p></div>
+  </section>
 
-<!-- FOOD -->
-<section id="food">
-  <h2>🍽️ Food</h2>
-  <div class="grid">
-    <div class="tile" onclick="askTopic('Suggest some easy breakfast ideas.')">
-      <div class="emoji">🥪</div><h3>Breakfast Ideas</h3>
-    </div>
-    <div class="tile" onclick="askTopic('Suggest some easy lunchbox ideas.')">
-      <div class="emoji">🍱</div><h3>Lunchbox Ideas</h3>
-    </div>
-    <div class="tile" onclick="askTopic('How do I make simple vegetable pasta?')">
-      <div class="emoji">🍝</div><h3>Recipes</h3>
-    </div>
-    <div class="tile" onclick="askTopic('Help me plan a balanced weekly meal plan.')">
-      <div class="emoji">🥗</div><h3>Meal Planning</h3>
-    </div>
-  </div>
-</section>
-
-<!-- EVERYDAY LIFE -->
-<section id="life">
-  <h2>🌍 Everyday Life</h2>
-  <div class="grid">
-    <div class="tile" onclick="askTopic('How does the internet work?')">
-      <div class="emoji">🌐</div><h3>Internet</h3>
-    </div>
-    <div class="tile" onclick="askTopic('How can I stay safe online?')">
-      <div class="emoji">🔐</div><h3>Online Safety</h3>
-    </div>
-    <div class="tile" onclick="askTopic('What is artificial intelligence?')">
-      <div class="emoji">🤖</div><h3>Artificial Intelligence</h3>
-    </div>
-    <div class="tile" onclick="askTopic('What is a daily routine?')">
-      <div class="emoji">📅</div><h3>Daily Routine</h3>
-    </div>
-  </div>
-</section>
-
-<!-- FINANCE -->
-<section id="finance">
-  <h2>💰 Personal Finance</h2>
-  <p class="muted">Learn useful money management basics.</p>
-  <div class="grid">
-    <div class="tile" onclick="askTopic('How can I save my money at age 20?')">
-      <div class="emoji">🐷</div><h3>Saving Money</h3>
-    </div>
-    <div class="tile" onclick="askTopic('How do I create a monthly budget?')">
-      <div class="emoji">📊</div><h3>Budgeting</h3>
-    </div>
-    <div class="tile" onclick="askTopic('What is an emergency fund?')">
-      <div class="emoji">🛟</div><h3>Emergency Fund</h3>
-    </div>
-    <div class="tile" onclick="askTopic('What is compound interest?')">
-      <div class="emoji">📈</div><h3>Compound Interest</h3>
-    </div>
-    <div class="tile" onclick="askTopic('What is a bank savings account?')">
-      <div class="emoji">🏦</div><h3>Banking Basics</h3>
-    </div>
-    <div class="tile" onclick="askTopic('How can I track my monthly expenses?')">
-      <div class="emoji">🧾</div><h3>Expenses</h3>
-    </div>
-  </div>
-</section>
-
-<!-- DOUBT CAM -->
-<section id="doubt">
-  <div class="card">
-    <h2>📷 APNA Doubt Cam</h2>
-    <p class="muted">Choose a picture to extract its readable text.</p>
-
-    <label for="problemType">Question type</label>
-    <select id="problemType">
-      <option>Printed questions</option>
-      <option>Mathematics equations</option>
-      <option>Scanned documents</option>
-      <option>Diagrams and charts</option>
-      <option>Handwritten questions</option>
-    </select>
-
-    <label for="ocrLanguage">Image language</label>
-    <select id="ocrLanguage">
-      <option value="eng">English</option>
-      <option value="guj">Gujarati</option>
-      <option value="hin">Hindi</option>
-      <option value="eng+guj+hin">English + Gujarati + Hindi</option>
-    </select>
-
-    <input type="file" id="imageInput" accept="image/*">
-    <img id="imagePreview" class="preview hidden" alt="Selected image preview">
-
-    <button class="primary" id="ocrButton" type="button" onclick="runOCR()">Extract Text</button>
-    <div id="ocrStatus" class="status" aria-live="polite"></div>
-
-    <label for="ocrResult">Extracted text</label>
-    <textarea id="ocrResult" placeholder="Extracted text will appear here..."></textarea>
-    <button class="primary" type="button" onclick="askExtractedText()">Ask APNA</button>
-  </div>
-  <div class="card">
-    <p><b>Note:</b> OCR reads text from pictures. It may not correctly understand every handwritten question, equation, diagram or chart. Check the extracted text before asking APNA.</p>
-  </div>
-</section>
-
-<!-- ACTIVITY -->
-<section id="activity">
-  <h2>🕘 My Activity</h2>
-  <div class="card">
-    <button class="secondary" type="button" onclick="clearActivity()">Clear History</button>
-    <div id="activityList"></div>
-  </div>
-</section>
-
+  <section id="activity">
+    <div class="page-intro"><div class="eyebrow">Your saved history</div><h1>My Activity</h1><p>Revisit questions you've asked on this device.</p></div>
+    <div class="card"><button class="btn btn-soft" type="button" onclick="clearActivity()">Clear history</button><div id="activityList" style="margin-top:18px"></div></div>
+  </section>
 </main>
 
-<footer>
-  <b>APNA</b> — Learn • Plan • Explore
-  <p class="small">A learning and information prototype.</p>
-</footer>
+<footer class="footer"><strong>APNA.</strong><p>Learn · Plan · Explore</p><span class="small">A learning and information prototype.</span></footer>
 
 <script>
 "use strict";
 
 /* NAVIGATION */
-
 function showSection(id,button){
   document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
-  const target=document.getElementById(id);
-  if(target) target.classList.add("active");
-
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-
+  const target=document.getElementById(id); if(target) target.classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
   if(button) button.classList.add("active");
-  else{
-    const navButton=[...document.querySelectorAll("nav button")]
-      .find(b=>b.textContent.trim().toLowerCase()===id.toLowerCase());
+  else {
+    const navButton=[...document.querySelectorAll(".nav button")].find(b=>{
+      const t=b.textContent.trim().toLowerCase();
+      return t===id.toLowerCase() || (id==="ask" && t==="ask apna") || (id==="activity" && t==="activity");
+    });
     if(navButton) navButton.classList.add("active");
   }
-
   if(id==="activity") renderActivity();
   window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function askTopic(question){
-  document.getElementById("question").value=question;
-  showSection("ask");
-  sendChat();
-}
+function askTopic(question){document.getElementById("question").value=question;showSection("ask");sendChat();}
 
 /* KNOWLEDGE LIBRARY */
-
 const knowledge=[
-
-{
-keys:["capital of india","india capital","new delhi"],
-answer:"The capital of India is New Delhi. It is the seat of the central government of India."
-},
-{
-keys:["capital of china","china capital","beijing"],
-answer:"The capital of China is Beijing."
-},
-{
-keys:["capital of japan","japan capital"],
-answer:"The capital of Japan is Tokyo."
-},
-{
-keys:["capital of france","france capital"],
-answer:"The capital of France is Paris."
-},
-{
-keys:["capital of gujarat"],
-answer:"Gandhinagar is the capital of Gujarat."
-},
-{
-keys:["capital of maharashtra"],
-answer:"Mumbai is the capital of Maharashtra."
-},
-{
-keys:["largest planet","biggest planet"],
-answer:"Jupiter is the largest planet in our Solar System."
-},
-{
-keys:["smallest planet"],
-answer:"Mercury is the smallest planet in our Solar System."
-},
-{
-keys:["photosynthesis","photo synthesis"],
-answer:"Photosynthesis is the process by which green plants use sunlight, water and carbon dioxide to make food. Oxygen is released during this process."
-},
-{
-keys:["telephone invented","who invented telephone","inventor of telephone"],
-answer:"Alexander Graham Bell is widely credited with inventing and patenting the first practical telephone."
-},
-{
-keys:["what is ram","ram and rom","difference between ram and rom","what is rom"],
-answer:"RAM (Random Access Memory) is temporary working memory used by a computer while programs are running. ROM (Read-Only Memory) stores instructions that are retained even when the computer is switched off."
-},
-{
-keys:["computer slow","too many applications","many apps running","computer becomes slow"],
-answer:"A computer may become slow when many applications run at once because they use RAM, CPU processing time and other system resources. Background tasks can also add to the workload."
-},
-{
-keys:["operating system","what is os","why computer needs operating system"],
-answer:"An operating system is software that manages a computer's hardware and applications. It helps users interact with the computer and manages memory, files, devices and running programs. Examples include Windows, Linux, macOS and Android."
-},
-{
-keys:["what is cpu","central processing unit"],
-answer:"The CPU (Central Processing Unit) executes instructions and performs calculations. It is the main processor of a computer."
-},
-{
-keys:["what is gpu"],
-answer:"A GPU (Graphics Processing Unit) is a processor designed to handle graphics and many parallel calculations."
-},
-{
-keys:["what is internet","how internet works"],
-answer:"The internet is a worldwide network of connected computer networks. Devices communicate using agreed protocols to exchange information."
-},
-{
-keys:["what is html"],
-answer:"HTML stands for HyperText Markup Language. It is used to structure content on web pages."
-},
-{
-keys:["what is css"],
-answer:"CSS stands for Cascading Style Sheets. It controls the appearance and layout of web pages."
-},
-{
-keys:["what is javascript"],
-answer:"JavaScript is a programming language commonly used to add interaction and dynamic features to websites."
-},
-{
-keys:["what is artificial intelligence","what is ai"],
-answer:"Artificial intelligence (AI) is a field of computing that develops systems capable of performing tasks such as recognising patterns, understanding language and making predictions."
-},
-{
-keys:["what is machine learning"],
-answer:"Machine learning is a branch of AI in which computer systems learn patterns from data to make predictions or decisions."
-},
-{
-keys:["what is cloud computing"],
-answer:"Cloud computing provides computing services such as storage, servers and software over the internet."
-},
-{
-keys:["what is cybersecurity","online safety"],
-answer:"Cybersecurity means protecting devices, accounts, networks and information from digital threats. Use strong unique passwords, enable two-factor authentication and avoid suspicious links."
-},
-{
-keys:["what is database"],
-answer:"A database is an organised collection of information that can be stored, searched, updated and managed."
-},
-{
-keys:["what is algorithm"],
-answer:"An algorithm is a step-by-step set of instructions used to solve a problem or complete a task."
-},
-{
-keys:["what is gravity"],
-answer:"Gravity is the attractive force between objects that have mass. Earth's gravity keeps people and objects near its surface."
-},
-{
-keys:["what is evaporation"],
-answer:"Evaporation is the process in which a liquid changes into a gas from its surface."
-},
-{
-keys:["what is condensation"],
-answer:"Condensation is the process in which a gas changes into a liquid, often when it cools."
-},
-{
-keys:["what is water cycle"],
-answer:"The water cycle is the continuous movement of water through evaporation, condensation, precipitation and collection."
-},
-{
-keys:["what is democracy"],
-answer:"Democracy is a form of government in which people have a role in choosing their representatives and influencing public decisions."
-},
-{
-keys:["who was mahatma gandhi"],
-answer:"Mahatma Gandhi was a leader of India's independence movement, known for his philosophy of non-violent resistance."
-},
-{
-keys:["first president of india"],
-answer:"Dr. Rajendra Prasad was the first President of India."
-},
-{
-keys:["independence day india"],
-answer:"India celebrates Independence Day on 15 August each year."
-},
-{
-keys:["republic day india"],
-answer:"India celebrates Republic Day on 26 January each year."
-},
-{
-keys:["what is percentage"],
-answer:"A percentage expresses a number as a fraction of 100. For example, 25% means 25 out of 100."
-},
-{
-keys:["what is compound interest"],
-answer:"Compound interest is interest calculated on the original amount and on interest added in earlier periods."
-},
-{
-keys:["what is accounting"],
-answer:"Accounting is the process of recording, classifying and summarising financial transactions to understand an organisation's financial position."
-},
-{
-keys:["what is budgeting","create a budget","monthly budget"],
-answer:"Budgeting means planning how your money will be earned, spent and saved. List your income, record necessary expenses, set a savings goal and review your spending regularly."
-},
-{
-keys:["save my money","saving money","how can i save money","save money at age","saving at age 20","money saving tips"],
-answer:"Here are practical ways to start saving money:\n\n1. Track your income and expenses.\n2. Set a realistic monthly savings goal.\n3. Save a portion of any money you receive before spending on extras.\n4. Separate savings from everyday spending money.\n5. Compare prices and think before making non-essential purchases.\n6. Build an emergency savings fund gradually.\n7. Review your budget each month.\n\nStart with an amount you can comfortably manage. Your savings plan should fit your actual income and needs."
-},
-{
-keys:["what is emergency fund","emergency savings"],
-answer:"An emergency fund is money set aside for unexpected necessary expenses. Build it gradually and keep it somewhere safe and accessible."
-},
-{
-keys:["track expenses","monthly expenses","record spending"],
-answer:"To track expenses, write down each purchase, group expenses into categories such as food, travel and bills, and review the totals regularly. This helps identify where you may be able to save."
-},
-{
-keys:["savings account","bank savings account"],
-answer:"A savings account is a bank account used to keep money safely while earning interest according to the bank's terms. Check fees, minimum-balance rules and interest rates before choosing an account."
-},
-{
-keys:["what is inflation"],
-answer:"Inflation is a general rise in prices over time, which reduces the purchasing power of money."
-},
-{
-keys:["what is break even point"],
-answer:"The break-even point is the level of sales at which total revenue equals total costs, so there is neither profit nor loss."
-},
-{
-keys:["what is resume","what is a cv"],
-answer:"A resume is a short document describing a person's education, skills, experience and achievements when applying for opportunities."
-},
-{
-keys:["job interview tips","how to prepare for interview"],
-answer:"Prepare by learning about the organisation, reviewing the role, practising clear answers and preparing thoughtful questions. Be honest about your skills."
-},
-{
-keys:["what is upi"],
-answer:"UPI (Unified Payments Interface) is an Indian instant payment system that allows people to transfer money between bank accounts using supported apps."
-},
-{
-keys:["balanced diet"],
-answer:"A balanced diet includes a variety of foods that provide energy and nutrients, such as grains, fruits, vegetables, protein sources and dairy or alternatives."
-},
-{
-keys:["breakfast ideas","easy breakfast"],
-answer:"Some easy breakfast ideas include vegetable poha, idli, upma, fruit with yoghurt, whole-grain toast and homemade sandwiches."
-},
-{
-keys:["lunchbox ideas"],
-answer:"Lunchbox ideas include vegetable pulao, roti with sabzi, idli, dhokla, vegetable sandwiches and fruit."
-},
-{
-keys:["simple pasta recipe","vegetable pasta"],
-answer:"To make simple vegetable pasta: cook pasta, sauté chopped vegetables in a little oil, add tomato sauce and seasoning, then mix in the cooked pasta."
-},
-{
-keys:["daily routine"],
-answer:"A useful daily routine can include regular sleep, study or work blocks, meals, movement, breaks and time for hobbies."
-},
-{
-keys:["study timetable","study schedule"],
-answer:"Make a study timetable by listing subjects, dividing them into manageable sessions, adding short breaks and reviewing your progress regularly."
-},
-{
-keys:["what is email"],
-answer:"Email means electronic mail. It is a way to send digital messages and attachments over the internet."
-},
-{
-keys:["what is qr code"],
-answer:"A QR code is a two-dimensional barcode that can store information such as a website link or text, which a camera can scan."
-},
-{
-keys:["what is blockchain"],
-answer:"Blockchain is a type of digital record system in which information is grouped into linked blocks and shared across a network."
-}
+{keys:["capital of india","india capital","new delhi"],answer:"The capital of India is New Delhi. It is the seat of the central government of India."},
+{keys:["capital of china","china capital","beijing"],answer:"The capital of China is Beijing."},
+{keys:["capital of japan","japan capital"],answer:"The capital of Japan is Tokyo."},
+{keys:["capital of france","france capital"],answer:"The capital of France is Paris."},
+{keys:["capital of gujarat"],answer:"Gandhinagar is the capital of Gujarat."},
+{keys:["capital of maharashtra"],answer:"Mumbai is the capital of Maharashtra."},
+{keys:["largest planet","biggest planet"],answer:"Jupiter is the largest planet in our Solar System."},
+{keys:["smallest planet"],answer:"Mercury is the smallest planet in our Solar System."},
+{keys:["photosynthesis","photo synthesis"],answer:"Photosynthesis is the process by which green plants use sunlight, water and carbon dioxide to make food. Oxygen is released during this process."},
+{keys:["telephone invented","who invented telephone","inventor of telephone"],answer:"Alexander Graham Bell is widely credited with inventing and patenting the first practical telephone."},
+{keys:["what is ram","ram and rom","difference between ram and rom","what is rom"],answer:"RAM (Random Access Memory) is temporary working memory used by a computer while programs are running. ROM (Read-Only Memory) stores instructions that are retained even when the computer is switched off."},
+{keys:["computer slow","too many applications","many apps running","computer becomes slow"],answer:"A computer may become slow when many applications run at once because they use RAM, CPU processing time and other system resources. Background tasks can also add to the workload."},
+{keys:["operating system","what is os","why computer needs operating system"],answer:"An operating system is software that manages a computer's hardware and applications. It helps users interact with the computer and manages memory, files, devices and running programs. Examples include Windows, Linux, macOS and Android."},
+{keys:["what is cpu","central processing unit"],answer:"The CPU (Central Processing Unit) executes instructions and performs calculations. It is the main processor of a computer."},
+{keys:["what is gpu"],answer:"A GPU (Graphics Processing Unit) is a processor designed to handle graphics and many parallel calculations."},
+{keys:["what is internet","how internet works"],answer:"The internet is a worldwide network of connected computer networks. Devices communicate using agreed protocols to exchange information."},
+{keys:["what is html"],answer:"HTML stands for HyperText Markup Language. It is used to structure content on web pages."},
+{keys:["what is css"],answer:"CSS stands for Cascading Style Sheets. It controls the appearance and layout of web pages."},
+{keys:["what is javascript"],answer:"JavaScript is a programming language commonly used to add interaction and dynamic features to websites."},
+{keys:["what is artificial intelligence","what is ai"],answer:"Artificial intelligence (AI) is a field of computing that develops systems capable of performing tasks such as recognising patterns, understanding language and making predictions."},
+{keys:["what is machine learning"],answer:"Machine learning is a branch of AI in which computer systems learn patterns from data to make predictions or decisions."},
+{keys:["what is cloud computing"],answer:"Cloud computing provides computing services such as storage, servers and software over the internet."},
+{keys:["what is cybersecurity","online safety"],answer:"Cybersecurity means protecting devices, accounts, networks and information from digital threats. Use strong unique passwords, enable two-factor authentication and avoid suspicious links."},
+{keys:["what is database"],answer:"A database is an organised collection of information that can be stored, searched, updated and managed."},
+{keys:["what is algorithm"],answer:"An algorithm is a step-by-step set of instructions used to solve a problem or complete a task."},
+{keys:["what is gravity"],answer:"Gravity is the attractive force between objects that have mass. Earth's gravity keeps people and objects near its surface."},
+{keys:["what is evaporation"],answer:"Evaporation is the process in which a liquid changes into a gas from its surface."},
+{keys:["what is condensation"],answer:"Condensation is the process in which a gas changes into a liquid, often when it cools."},
+{keys:["what is water cycle"],answer:"The water cycle is the continuous movement of water through evaporation, condensation, precipitation and collection."},
+{keys:["what is democracy"],answer:"Democracy is a form of government in which people have a role in choosing their representatives and influencing public decisions."},
+{keys:["who was mahatma gandhi"],answer:"Mahatma Gandhi was a leader of India's independence movement, known for his philosophy of non-violent resistance."},
+{keys:["first president of india"],answer:"Dr. Rajendra Prasad was the first President of India."},
+{keys:["independence day india"],answer:"India celebrates Independence Day on 15 August each year."},
+{keys:["republic day india"],answer:"India celebrates Republic Day on 26 January each year."},
+{keys:["what is percentage"],answer:"A percentage expresses a number as a fraction of 100. For example, 25% means 25 out of 100."},
+{keys:["what is compound interest"],answer:"Compound interest is interest calculated on the original amount and on interest added in earlier periods."},
+{keys:["what is accounting"],answer:"Accounting is the process of recording, classifying and summarising financial transactions to understand an organisation's financial position."},
+{keys:["what is budgeting","create a budget","monthly budget"],answer:"Budgeting means planning how your money will be earned, spent and saved. List your income, record necessary expenses, set a savings goal and review your spending regularly."},
+{keys:["save my money","saving money","how can i save money","save money at age","saving at age 20","money saving tips"],answer:"Here are practical ways to start saving money:\n\n1. Track your income and expenses.\n2. Set a realistic savings goal.\n3. Save a portion of money you receive before spending on extras.\n4. Separate savings from everyday spending money.\n5. Compare prices and think before making non-essential purchases.\n6. Build an emergency savings fund gradually.\n7. Review your budget regularly.\n\nStart with an amount you can comfortably manage. Your savings plan should fit your actual income and needs."},
+{keys:["what is emergency fund","emergency savings"],answer:"An emergency fund is money set aside for unexpected necessary expenses. Build it gradually and keep it somewhere safe and accessible."},
+{keys:["track expenses","monthly expenses","record spending"],answer:"To track expenses, write down each purchase, group expenses into categories such as food, travel and bills, and review the totals regularly. This helps identify where you may be able to save."},
+{keys:["savings account","bank savings account"],answer:"A savings account is a bank account used to keep money safely while earning interest according to the bank's terms. Check fees, minimum-balance rules and interest rates before choosing an account."},
+{keys:["what is inflation"],answer:"Inflation is a general rise in prices over time, which reduces the purchasing power of money."},
+{keys:["what is break even point"],answer:"The break-even point is the level of sales at which total revenue equals total costs, so there is neither profit nor loss."},
+{keys:["what is resume","what is a cv"],answer:"A resume is a short document describing a person's education, skills, experience and achievements when applying for opportunities."},
+{keys:["job interview tips","how to prepare for interview"],answer:"Prepare by learning about the organisation, reviewing the role, practising clear answers and preparing thoughtful questions. Be honest about your skills."},
+{keys:["what is upi"],answer:"UPI (Unified Payments Interface) is an Indian instant payment system that allows people to transfer money between bank accounts using supported apps."},
+{keys:["balanced diet"],answer:"A balanced diet includes a variety of foods that provide energy and nutrients, such as grains, fruits, vegetables, protein sources and dairy or alternatives."},
+{keys:["breakfast ideas","easy breakfast"],answer:"Some easy breakfast ideas include vegetable poha, idli, upma, fruit with yoghurt, whole-grain toast and homemade sandwiches."},
+{keys:["lunchbox ideas"],answer:"Lunchbox ideas include vegetable pulao, roti with sabzi, idli, dhokla, vegetable sandwiches and fruit."},
+{keys:["simple pasta recipe","vegetable pasta"],answer:"To make simple vegetable pasta: cook pasta, sauté chopped vegetables in a little oil, add tomato sauce and seasoning, then mix in the cooked pasta."},
+{keys:["daily routine"],answer:"A useful daily routine can include regular sleep, study or work blocks, meals, movement, breaks and time for hobbies."},
+{keys:["study timetable","study schedule"],answer:"Make a study timetable by listing subjects, dividing them into manageable sessions, adding short breaks and reviewing your progress regularly."},
+{keys:["what is email"],answer:"Email means electronic mail. It is a way to send digital messages and attachments over the internet."},
+{keys:["what is qr code"],answer:"A QR code is a two-dimensional barcode that can store information such as a website link or text, which a camera can scan."},
+{keys:["what is blockchain"],answer:"Blockchain is a type of digital record system in which information is grouped into linked blocks and shared across a network."}
 ];
 
-/* QUESTION NORMALISATION */
-
-function normalizeText(text){
-  return String(text||"")
-    .toLowerCase()
-    .normalize("NFC")
-    .replace(/[.,!?;:'"(){}\[\]<>]/g," ")
-    .replace(/\s+/g," ")
-    .trim();
-}
-
-function words(text){
-  return normalizeText(text)
-    .split(" ")
-    .filter(w=>w.length>2);
-}
-
-/* MATCHING */
-
+function normalizeText(text){return String(text||"").toLowerCase().normalize("NFC").replace(/[.,!?;:'"(){}\[\]<>]/g," ").replace(/\s+/g," ").trim();}
+function words(text){return normalizeText(text).split(" ").filter(w=>w.length>2);}
 function matchOfflineKnowledge(question){
-  const q=normalizeText(question);
-  if(!q) return null;
-
-  // Exact phrase matching.
-  for(const item of knowledge){
-    for(const key of item.keys){
-      const k=normalizeText(key);
-      if(q===k || q.includes(k)) return item.answer;
-    }
-  }
-
-  // Conservative word matching.
-  const qWords=[...new Set(words(q))];
-  if(qWords.length<3) return null;
-
-  let best=null;
-  let bestScore=0;
-
-  for(const item of knowledge){
-    for(const key of item.keys){
-      const kWords=[...new Set(words(key))];
-      if(kWords.length<2) continue;
-
-      const matches=kWords.filter(w=>qWords.includes(w)).length;
-      const score=matches/kWords.length;
-
-      if(matches>=2 && score>bestScore){
-        bestScore=score;
-        best=item;
-      }
-    }
-  }
-
-  if(best && bestScore>=0.75) return best.answer;
-  return null;
+  const q=normalizeText(question);if(!q)return null;
+  for(const item of knowledge){for(const key of item.keys){const k=normalizeText(key);if(q===k||q.includes(k))return item.answer;}}
+  const qWords=[...new Set(words(q))];if(qWords.length<3)return null;
+  let best=null,bestScore=0;
+  for(const item of knowledge){for(const key of item.keys){const kWords=[...new Set(words(key))];if(kWords.length<2)continue;const matches=kWords.filter(w=>qWords.includes(w)).length;const score=matches/kWords.length;if(matches>=2&&score>bestScore){bestScore=score;best=item;}}}
+  return best&&bestScore>=.75?best.answer:null;
 }
 
-/* MATH */
-
+/* A small arithmetic parser; avoids evaluating arbitrary text as JavaScript. */
 function trySolveMath(question){
-  let q=normalizeText(question);
-
+  let q=normalizeText(question).replace(/what is|calculate|solve|answer|please|equals/g," ").replace(/×/g,"*").replace(/÷/g,"/").replace(/=/g," ").trim();
   const percent=q.match(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/);
-  if(percent){
-    return "Answer: "+(Number(percent[1])*Number(percent[2])/100);
-  }
-
-  q=q.replace(/what is|calculate|solve|answer|please|equals|=/g," ");
-  q=q.replace(/×/g,"*").replace(/÷/g,"/");
-  q=q.trim();
-
-  if(!/^[\d+\-*/().%\s]+$/.test(q)) return null;
-  if(!/\d/.test(q) || !/[+\-*/]/.test(q)) return null;
-
-  try{
-    const result=Function('"use strict";return ('+q+')')();
-    if(typeof result==="number" && Number.isFinite(result)){
-      return "Answer: "+result;
-    }
-  }catch(e){}
-
-  return null;
+  if(percent)return "Answer: "+(Number(percent[1])*Number(percent[2])/100);
+  if(!/^[\d+\-*/().%\s]+$/.test(q)||!/\d/.test(q)||!/[+\-*/]/.test(q))return null;
+  let pos=0;
+  function spaces(){while(q[pos]===" ")pos++;}
+  function number(){spaces();let start=pos;if(q[pos]==="+"||q[pos]==="-")pos++;while(/[0-9.]/.test(q[pos]||""))pos++;if(start===pos)throw Error("number");const n=Number(q.slice(start,pos));if(!Number.isFinite(n))throw Error("number");return n;}
+  function factor(){spaces();if(q[pos]==="("){pos++;const v=expr();spaces();if(q[pos++]!==")")throw Error("paren");return v;}return number();}
+  function term(){let v=factor();while(true){spaces();const op=q[pos];if(op!=="*"&&op!=="/")break;pos++;const n=factor();v=op==="*"?v*n:v/n;}return v;}
+  function expr(){let v=term();while(true){spaces();const op=q[pos];if(op!=="+"&&op!=="-")break;pos++;const n=term();v=op==="+"?v+n:v-n;}return v;}
+  try{const result=expr();spaces();if(pos!==q.length||!Number.isFinite(result))return null;return "Answer: "+result;}catch(e){return null;}
 }
-
-/* ONLINE SEARCH */
 
 async function fetchWithTimeout(url,timeout=9000){
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),timeout);
-
-  try{
-    const response=await fetch(url,{
-      signal:controller.signal,
-      headers:{"Accept":"application/json"}
-    });
-    if(!response.ok) throw new Error("HTTP "+response.status);
-    return await response.json();
-  }finally{
-    clearTimeout(timer);
-  }
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeout);
+  try{const response=await fetch(url,{signal:controller.signal,headers:{"Accept":"application/json"}});if(!response.ok)throw new Error("HTTP "+response.status);return await response.json();}
+  finally{clearTimeout(timer);}
 }
-
-function extractSearchTopic(question){
-  return String(question||"")
-    .replace(/^(please|can you|could you|tell me|explain|what is|who is|why does|how does|how do|how can i|where is)\s+/i,"")
-    .trim();
-}
-
-/* Check whether a search result shares meaningful terms with the question. */
+function extractSearchTopic(question){return String(question||"").replace(/^(please|can you|could you|tell me|explain|what is|who is|why does|how does|how do|how can i|where is)\s+/i,"").trim();}
 function isRelevantResult(question,title,description){
-  const qWords=[...new Set(words(question))];
-  const resultWords=[...new Set(words((title||"")+" "+(description||"")))];
-
-  if(qWords.length===0 || resultWords.length===0) return false;
-
-  const stopWords=new Set([
-    "what","when","where","which","who","whom","whose",
-    "does","doing","about","with","from","that","this",
-    "have","will","would","could","should","please",
-    "explain","tell","give","make","help","some","many",
-    "much","more","most","than","then","into","your",
-    "their","they","them","there","here","how","why",
-    "can","you","for","the","and","are","was","were"
-  ]);
-
-  const meaningful=qWords.filter(w=>!stopWords.has(w));
-  if(meaningful.length===0) return false;
-
-  const matches=meaningful.filter(w=>resultWords.includes(w));
-  const ratio=matches.length/meaningful.length;
-
-  return matches.length>=2 && ratio>=0.5;
+  const qWords=[...new Set(words(question))],resultWords=[...new Set(words((title||"")+" "+(description||"")))];if(!qWords.length||!resultWords.length)return false;
+  const stopWords=new Set(["what","when","where","which","who","whom","whose","does","doing","about","with","from","that","this","have","will","would","could","should","please","explain","tell","give","make","help","some","many","much","more","most","than","then","into","your","their","they","them","there","here","how","why","can","you","for","the","and","are","was","were"]);
+  const meaningful=qWords.filter(w=>!stopWords.has(w));if(!meaningful.length)return false;
+  const matches=meaningful.filter(w=>resultWords.includes(w));return matches.length>=2&&matches.length/meaningful.length>=.5;
 }
-
-/* DuckDuckGo: use direct answer fields, not unrelated topic suggestions. */
-
 async function tryDuckDuckGo(question){
-  const url="https://api.duckduckgo.com/?q="+
-    encodeURIComponent(question)+
-    "&format=json&no_html=1&skip_disambig=1";
-
+  const url="https://api.duckduckgo.com/?q="+encodeURIComponent(question)+"&format=json&no_html=1&skip_disambig=1";
   const data=await fetchWithTimeout(url);
-
-  if(data.AbstractText &&
-     isRelevantResult(question,data.Heading,data.AbstractText)){
-    return data.AbstractText;
-  }
-
-  if(data.Answer &&
-     isRelevantResult(question,data.Heading,data.Answer)){
-    return data.Answer;
-  }
-
+  if(data.AbstractText&&isRelevantResult(question,data.Heading,data.AbstractText))return data.AbstractText;
+  if(data.Answer&&isRelevantResult(question,data.Heading,data.Answer))return data.Answer;
   return null;
 }
-
-/* Wikipedia: reject weak title matches and unrelated pages. */
-
 async function tryWikipedia(question){
-  const url="https://en.wikipedia.org/w/api.php?action=query&generator=search"+
-    "&gsrsearch="+encodeURIComponent(question)+
-    "&gsrlimit=5&prop=extracts&exintro=1&explaintext=1"+
-    "&exsentences=4&format=json&origin=*";
-
-  const data=await fetchWithTimeout(url);
-  const pages=data.query?.pages;
-  if(!pages) return null;
-
-  const list=Object.values(pages)
-    .filter(p=>p.extract && p.extract.length>80)
-    .sort((a,b)=>a.index-b.index);
-
-  for(const page of list){
-    if(isRelevantResult(question,page.title,page.extract)){
-      return page.title+":\n"+page.extract;
-    }
-  }
-
+  const url="https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(question)+"&gsrlimit=5&prop=extracts&exintro=1&explaintext=1&exsentences=4&format=json&origin=*";
+  const data=await fetchWithTimeout(url);const pages=data.query?.pages;if(!pages)return null;
+  const list=Object.values(pages).filter(p=>p.extract&&p.extract.length>80).sort((a,b)=>a.index-b.index);
+  for(const page of list){if(isRelevantResult(question,page.title,page.extract))return page.title+":\n"+page.extract;}
   return null;
 }
-
-/* ANSWER GENERATION */
-
 async function generateSmartReply(question,language){
-  const math=trySolveMath(question);
-  if(math) return math;
-
-  // Offline knowledge gets priority.
-  const offline=matchOfflineKnowledge(question);
-  if(offline) return offline;
-
-  const topic=extractSearchTopic(question);
-  let serviceReached=false;
-
-  try{
-    const answer=await tryDuckDuckGo(topic);
-    serviceReached=true;
-    if(answer) return answer+"\n\nSource: DuckDuckGo Instant Answer.";
-  }catch(error){
-    console.log("DuckDuckGo unavailable:",error);
-  }
-
-  try{
-    const answer=await tryWikipedia(topic);
-    serviceReached=true;
-    if(answer) return answer+"\n\nSource: Wikipedia.";
-  }catch(error){
-    console.log("Wikipedia unavailable:",error);
-  }
-
-  if(!serviceReached){
-    return "APNA couldn't reach its online search services right now. This does not necessarily mean your phone has no internet connection. Please try again later.";
-  }
-
+  const math=trySolveMath(question);if(math)return math;
+  const offline=matchOfflineKnowledge(question);if(offline)return offline;
+  const topic=extractSearchTopic(question);let serviceReached=false;
+  try{const answer=await tryDuckDuckGo(topic);serviceReached=true;if(answer)return answer+"\n\nSource: DuckDuckGo Instant Answer.";}catch(error){console.log("DuckDuckGo unavailable:",error);}
+  try{const answer=await tryWikipedia(topic);serviceReached=true;if(answer)return answer+"\n\nSource: Wikipedia.";}catch(error){console.log("Wikipedia unavailable:",error);}
+  if(!serviceReached)return "APNA couldn't reach its online search services right now. This does not necessarily mean your phone has no internet connection. Please try again later.";
   return "I couldn't find a reliable answer that clearly matches your question. Please try adding more details or asking in a different way.";
 }
 
-/* CHAT */
-
 let isSearching=false;
-
-function addMessage(text,type){
-  const box=document.getElementById("chatMessages");
-  const message=document.createElement("div");
-  message.className="message "+type;
-  message.textContent=text;
-  box.appendChild(message);
-  box.scrollTop=box.scrollHeight;
-}
-
+function addMessage(text,type){const box=document.getElementById("chatMessages");const message=document.createElement("div");message.className="message "+type;message.textContent=text;box.appendChild(message);box.scrollTop=box.scrollHeight;}
 async function sendChat(customQuestion){
-  if(isSearching) return;
-
-  const input=document.getElementById("question");
-  const question=String(customQuestion||input.value||"").trim();
-
-  if(!question){
-    document.getElementById("searchStatus").textContent="Please enter a question first.";
-    return;
-  }
-
-  const button=document.getElementById("askButton");
-  const status=document.getElementById("searchStatus");
-
-  addMessage(question,"user");
-  input.value="";
-  isSearching=true;
-  button.disabled=true;
-  button.textContent="Searching...";
-  status.textContent="Checking APNA knowledge first...";
-
-  try{
-    const answer=await generateSmartReply(
-      question,
-      document.getElementById("language").value
-    );
-
-    addMessage(answer,"bot");
-    saveActivity(question,answer);
-    status.textContent="Answer ready.";
-  }catch(error){
-    console.error(error);
-    addMessage("Something went wrong while preparing the answer. Please try again.","bot");
-    status.textContent="An unexpected error occurred.";
-  }finally{
-    isSearching=false;
-    button.disabled=false;
-    button.textContent="Ask Question";
-  }
+  if(isSearching)return;const input=document.getElementById("question");const question=String(customQuestion||input.value||"").trim();
+  if(!question){document.getElementById("searchStatus").textContent="Please enter a question first.";return;}
+  const button=document.getElementById("askButton"),status=document.getElementById("searchStatus");
+  addMessage(question,"user");input.value="";isSearching=true;button.disabled=true;button.textContent="Searching...";status.textContent="Checking APNA knowledge first...";
+  try{const answer=await generateSmartReply(question,document.getElementById("language").value);addMessage(answer,"bot");saveActivity(question,answer);status.textContent="Answer ready.";}
+  catch(error){console.error(error);addMessage("Something went wrong while preparing the answer. Please try again.","bot");status.textContent="An unexpected error occurred.";}
+  finally{isSearching=false;button.disabled=false;button.textContent="Ask question ↗";}
 }
-
-function clearChat(){
-  document.getElementById("chatMessages").innerHTML=
-    '<div class="message bot">Hello! I am APNA. What would you like to learn today?</div>';
-  document.getElementById("searchStatus").textContent="";
-}
-
-document.getElementById("question").addEventListener("keydown",function(event){
-  if(event.key==="Enter" && !event.shiftKey){
-    event.preventDefault();
-    sendChat();
-  }
-});
+function clearChat(){document.getElementById("chatMessages").innerHTML='<div class="message bot">Hello! I am APNA. What would you like to learn today?</div>';document.getElementById("searchStatus").textContent="";}
+document.getElementById("question").addEventListener("keydown",function(event){if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendChat();}});
 
 /* ACTIVITY */
-
-function getActivity(){
-  try{
-    return JSON.parse(localStorage.getItem("apnaActivity")||"[]");
-  }catch(e){
-    return [];
-  }
-}
-
-function saveActivity(question,answer){
-  const items=getActivity();
-  items.unshift({
-    question:question,
-    answer:answer,
-    date:new Date().toLocaleString()
-  });
-  localStorage.setItem("apnaActivity",JSON.stringify(items.slice(0,50)));
-}
-
+function getActivity(){try{return JSON.parse(localStorage.getItem("apnaActivity")||"[]");}catch(e){return [];}}
+function saveActivity(question,answer){const items=getActivity();items.unshift({question,answer,date:new Date().toLocaleString()});try{localStorage.setItem("apnaActivity",JSON.stringify(items.slice(0,50)));}catch(e){console.warn("Could not save activity",e);}}
 function renderActivity(){
-  const list=document.getElementById("activityList");
-  const items=getActivity();
-
-  if(!items.length){
-    list.innerHTML="<p class='muted'>No questions yet.</p>";
-    return;
-  }
-
-  list.innerHTML="";
-
-  items.forEach(item=>{
-    const card=document.createElement("div");
-    card.className="card";
-
-    const title=document.createElement("b");
-    title.textContent=item.question;
-
-    const date=document.createElement("p");
-    date.className="muted small";
-    date.textContent=item.date;
-
-    const answer=document.createElement("p");
-    answer.textContent=item.answer;
-
-    card.append(title,date,answer);
-    list.appendChild(card);
-  });
+  const list=document.getElementById("activityList"),items=getActivity();list.innerHTML="";
+  if(!items.length){const p=document.createElement("p");p.className="muted";p.textContent="No questions yet.";list.appendChild(p);return;}
+  items.forEach(item=>{const card=document.createElement("div");card.className="card";const title=document.createElement("b");title.textContent=item.question;const date=document.createElement("p");date.className="muted small";date.textContent=item.date;const answer=document.createElement("p");answer.textContent=item.answer;card.append(title,date,answer);list.appendChild(card);});
 }
-
-function clearActivity(){
-  if(confirm("Clear your activity history?")){
-    localStorage.removeItem("apnaActivity");
-    renderActivity();
-  }
-}
+function clearActivity(){if(confirm("Clear your activity history?")){localStorage.removeItem("apnaActivity");renderActivity();}}
 
 /* DOUBT CAM */
-
 let selectedImage=null;
-
 document.getElementById("imageInput").addEventListener("change",function(event){
-  const file=event.target.files[0];
-  const preview=document.getElementById("imagePreview");
-  const status=document.getElementById("ocrStatus");
-
-  selectedImage=null;
-  document.getElementById("ocrResult").value="";
-
-  if(!file){
-    preview.classList.add("hidden");
-    return;
-  }
-
-  if(!file.type.startsWith("image/")){
-    status.textContent="Please select a valid image.";
-    return;
-  }
-
-  selectedImage=file;
-  preview.src=URL.createObjectURL(file);
-  preview.classList.remove("hidden");
-  status.textContent="Image selected. Ready for text extraction.";
+  const file=event.target.files[0],preview=document.getElementById("imagePreview"),status=document.getElementById("ocrStatus");
+  selectedImage=null;document.getElementById("ocrResult").value="";
+  if(!file){preview.classList.add("hidden");return;}
+  if(!file.type.startsWith("image/")){status.textContent="Please select a valid image.";return;}
+  selectedImage=file;preview.src=URL.createObjectURL(file);preview.classList.remove("hidden");status.textContent="Image selected. Ready for text extraction.";
 });
-
-/* OCR */
-
 async function runOCR(){
-  const status=document.getElementById("ocrStatus");
-  const button=document.getElementById("ocrButton");
-  const output=document.getElementById("ocrResult");
-
-  if(!selectedImage){
-    status.textContent="Please select an image first.";
-    return;
-  }
-
-  if(!window.Tesseract){
-    status.textContent="OCR library could not load. Check your internet connection and reopen the page.";
-    return;
-  }
-
-  button.disabled=true;
-  button.textContent="Reading...";
-  status.textContent="Preparing OCR. Please wait...";
-
-  let worker=null;
-
+  const status=document.getElementById("ocrStatus"),button=document.getElementById("ocrButton"),output=document.getElementById("ocrResult");
+  if(!selectedImage){status.textContent="Please select an image first.";return;}
+  if(!window.Tesseract){status.textContent="OCR library could not load. Check your internet connection and reopen the page.";return;}
+  button.disabled=true;button.textContent="Reading...";status.textContent="Preparing OCR. Please wait...";let worker=null;
   try{
     const lang=document.getElementById("ocrLanguage").value;
-
-    worker=await Tesseract.createWorker(lang,1,{
-      logger:function(message){
-        if(message.status){
-          status.textContent=message.status+
-            (message.progress!==undefined?
-            " "+Math.round(message.progress*100)+"%":"");
-        }
-      }
-    });
-
-    const result=await worker.recognize(selectedImage);
-    output.value=result.data.text||"";
-
-    status.textContent=output.value.trim()?
-      "Text extraction completed. Please check the result.":
-      "No readable text was detected in this image.";
-  }catch(error){
-    console.error(error);
-    status.textContent="OCR could not complete. Try a clearer picture or check your internet connection.";
-  }finally{
-    if(worker){
-      try{await worker.terminate();}catch(e){}
-    }
-    button.disabled=false;
-    button.textContent="Extract Text";
-  }
+    worker=await Tesseract.createWorker(lang,1,{logger:function(message){if(message.status){status.textContent=message.status+(message.progress!==undefined?" "+Math.round(message.progress*100)+"%":"");}}});
+    const result=await worker.recognize(selectedImage);output.value=result.data.text||"";
+    status.textContent=output.value.trim()?"Text extraction completed. Please check the result.":"No readable text was detected in this image.";
+  }catch(error){console.error(error);status.textContent="OCR could not complete. Try a clearer picture or check your internet connection.";}
+  finally{if(worker){try{await worker.terminate();}catch(e){}}button.disabled=false;button.textContent="Extract text";}
 }
-
 function askExtractedText(){
-  const text=document.getElementById("ocrResult").value.trim();
-
-  if(!text){
-    document.getElementById("ocrStatus").textContent="Extract some text first.";
-    return;
-  }
-
-  document.getElementById("question").value=
-    "Please explain and answer this question:\n"+text;
-
-  showSection("ask");
-  sendChat();
+  const text=document.getElementById("ocrResult").value.trim();if(!text){document.getElementById("ocrStatus").textContent="Extract some text first.";return;}
+  document.getElementById("question").value="Please explain and answer this question:\n"+text;showSection("ask");sendChat();
 }
 
-/* STARTUP AND ERROR DIAGNOSTICS */
-
-window.addEventListener("error",function(event){
-  console.error("APNA JavaScript error:",event.message);
-});
-
-console.log("APNA Version 2.1 is ready.");
-</script>
- 
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("APNA Service Worker registered"))
-      .catch(error => console.error("Service Worker error:", error));
-  });
+/* SERVICE WORKER */
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js")
+    .then(()=>console.log("APNA Service Worker registered"))
+    .catch(error=>console.error("Service Worker error:",error)));
 }
+window.addEventListener("error",event=>console.error("APNA JavaScript error:",event.message));
+console.log("APNA redesigned edition is ready.");
 </script>
- 
-
 </body>
 </html>
