@@ -66,12 +66,37 @@
     a.card:hover { background: rgba(255,255,255,0.13); }
     .card b { display: block; font-size: 16px; margin-bottom: 4px; }
     .card small { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.4; }
+    /* Chat */
+    .chat-fab { position: fixed; right: 16px; bottom: 18px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 24px; cursor: pointer; background: #fff; }
+    .chat { display: none; position: fixed; inset: 0; z-index: 70; background: #02060a; flex-direction: column; }
+    .chat.open { display: flex; }
+    .chat-head { padding: 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .chat-head button { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+    .chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; }
+    .msg.user { align-self: flex-end; background: #0e7490; }
+    .msg.bot { align-self: flex-start; background: rgba(255,255,255,0.09); }
+    .chat-note { font-size: 11px; color: rgba(255,255,255,0.55); padding: 0 16px 6px; }
+    .chat-row { display: flex; gap: 8px; padding: 8px 16px 16px; }
+    .chat-row input { flex: 1; padding: 12px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.07); color: #fff; font-size: 16px; }
+    .chat-row button { padding: 0 18px; border-radius: 999px; border: none; background: #fff; color: #000; cursor: pointer; }
   </style>
 </head>
 <body>
   <nav class="dock" id="dock"></nav>
   <div class="lang" id="lang"></div>
   <main id="pages"></main>
+
+  <button class="chat-fab" id="chatFab" onclick="toggleChat(true)" aria-label="Ask APNA">💬</button>
+  <div class="chat" id="chat">
+    <div class="chat-head"><b id="chatTitle"></b><button onclick="toggleChat(false)" aria-label="Close">✕</button></div>
+    <div class="chat-log" id="chatLog"><div class="msg bot" id="chatHi"></div></div>
+    <div class="chat-note" id="chatNote"></div>
+    <div class="chat-row">
+      <input id="chatInput" onkeydown="if(event.key==='Enter')sendChat()" />
+      <button id="chatSend" onclick="sendChat()"></button>
+    </div>
+  </div>
 
   <script>
     // ---------- 1. ALL YOUR TEXT LIVES HERE (edit or add words) ----------
@@ -80,6 +105,7 @@
         tag: "Everything In One Place",
         l1: "Everything", l2: "In One Place",
         sub: "Education, food, everyday life, careers and money — all together.",
+        chat_title: "Ask APNA", chat_hi: "Hi! Ask me about education, food, everyday life, careers or money.", chat_ph: "Type your question…", chat_send: "Send", chat_note: "AI answers can be wrong. Please check official websites.", chat_err: "Sorry, something went wrong. Please try again.",
         enter: "Enter APNA", back: "Back",
         home: "Home", edu: "Education", food: "Food", life: "Everyday Life", career: "Careers", money: "Money",
         edu_s1: "Free courses", edu_s2: "Exams & books", edu_s3: "Scholarships",
@@ -101,6 +127,7 @@
       gu: {
         l1: "બધું", l2: "એક જગ્યાએ",
         sub: "શિક્ષણ, ભોજન, રોજિંદું જીવન, કારકિર્દી અને પૈસા — બધું એક જગ્યાએ.",
+        chat_title: "APNA ને પૂછો", chat_hi: "નમસ્તે! શિક્ષણ, ભોજન, રોજિંદા જીવન, કારકિર્દી કે પૈસા વિશે મને પૂછો.", chat_ph: "તમારો પ્રશ્ન લખો…", chat_send: "મોકલો", chat_note: "AI ના જવાબ ખોટા હોઈ શકે. કૃપા કરીને સત્તાવાર વેબસાઇટ તપાસો.", chat_err: "માફ કરશો, કંઈક ખોટું થયું. ફરી પ્રયાસ કરો.",
         enter: "APNA માં પ્રવેશ", back: "પાછા",
         home: "હોમ", edu: "શિક્ષણ", food: "ભોજન", life: "રોજિંદું જીવન", career: "કારકિર્દી", money: "પૈસા",
         edu_s1: "મફત કોર્સ", edu_s2: "પરીક્ષાઓ અને પુસ્તકો", edu_s3: "શિષ્યવૃત્તિ",
@@ -122,6 +149,7 @@
       hi: {
         l1: "सब कुछ", l2: "एक जगह",
         sub: "शिक्षा, खाना, रोज़मर्रा की ज़िंदगी, करियर और पैसा — सब कुछ एक जगह।",
+        chat_title: "APNA से पूछें", chat_hi: "नमस्ते! शिक्षा, खाना, रोज़मर्रा की ज़िंदगी, करियर या पैसे के बारे में मुझसे पूछें।", chat_ph: "अपना सवाल लिखें…", chat_send: "भेजें", chat_note: "AI के जवाब गलत हो सकते हैं। कृपया आधिकारिक वेबसाइट जाँचें।", chat_err: "माफ़ कीजिए, कुछ गड़बड़ हो गई। फिर कोशिश करें।",
         enter: "APNA में प्रवेश", back: "वापस",
         home: "होम", edu: "शिक्षा", food: "खाना", life: "रोज़मर्रा की ज़िंदगी", career: "करियर", money: "पैसा",
         edu_s1: "मुफ़्त कोर्स", edu_s2: "परीक्षाएँ और किताबें", edu_s3: "छात्रवृत्ति",
@@ -275,6 +303,7 @@
         }
       });
       document.getElementById("pages").innerHTML = html;
+      chatLabels();
     }
 
     function body(id) {
@@ -287,6 +316,57 @@
             return '<a class="card" href="' + i[2] + '" target="_blank" rel="noopener"><b>' + i[0] + ' ↗</b><small>' + t(i[1]) + '</small></a>';
           }).join("") + '</div></div>';
       }).join("");
+    }
+
+    // ---------- AI CHAT ----------
+    var WORKER_URL = "https://apna-ai.ombadiani2.workers.dev";
+    var chatMsgs = [];
+
+    function chatLabels() {
+      document.getElementById("chatTitle").textContent = t("chat_title");
+      document.getElementById("chatHi").textContent = t("chat_hi");
+      document.getElementById("chatNote").textContent = t("chat_note");
+      document.getElementById("chatInput").placeholder = t("chat_ph");
+      document.getElementById("chatSend").textContent = t("chat_send");
+    }
+
+    function toggleChat(open) {
+      document.getElementById("chat").classList.toggle("open", open);
+      document.getElementById("chatFab").style.display = open ? "none" : "block";
+    }
+
+    function addMsg(who, text) {
+      var d = document.createElement("div");
+      d.className = "msg " + who;
+      d.textContent = text;
+      var log = document.getElementById("chatLog");
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+
+    async function sendChat() {
+      var input = document.getElementById("chatInput");
+      var text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      addMsg("user", text);
+      chatMsgs.push({ role: "user", content: text });
+      var wait = addMsg("bot", "…");
+      try {
+        var r = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: chatMsgs, lang: lang })
+        });
+        var d = await r.json();
+        wait.textContent = d.reply || t("chat_err");
+        chatMsgs.push({ role: "assistant", content: wait.textContent });
+      } catch (e) {
+        wait.textContent = t("chat_err");
+        chatMsgs.pop();
+      }
+      document.getElementById("chatLog").scrollTop = 1e9;
     }
 
     function go(id) { current = id; render(); window.scrollTo(0, 0); }
