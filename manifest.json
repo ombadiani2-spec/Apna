@@ -1,4 +1,3 @@
-
 {
   "name": "APNA - Everything in One Place",
   "short_name": "APNA",
@@ -20,23 +19,21 @@
       "sizes": "512x512",
       "type": "image/png"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/apna-home.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "APNA Home Screen"
+    },
+    {
+      "src": "screenshots/apna-ai.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "APNA AI Assistant"
+    }
   ]
 }
-
-"screenshots": [
-  {
-    "src": "screenshots/apna-home.png",
-    "sizes": "1080x1920",
-    "type": "image/png",
-    "form_factor": "narrow",
-    "label": "APNA Home Screen"
-  },
-  {
-    "src": "screenshots/apna-ai.png",
-    "sizes": "1080x1920",
-    "type": "image/png",
-    "form_factor": "narrow",
-    "label": "APNA AI Assistant"
-  }
-]
-
