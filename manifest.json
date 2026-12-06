@@ -24,7 +24,7 @@
     {
       "src": "screenshots/apna-home.png",
       "sizes": "1080x1920",
-      "type": "image/png",
+      "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "APNA Home Screen"
     },
