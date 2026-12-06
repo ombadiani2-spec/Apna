@@ -1,6 +1,7 @@
 {
   "name": "APNA - Everything in One Place",
   "short_name": "APNA",
+  "id": "https://ombadiani2-spec.github.io/Apna/",
   "description": "One place to learn, plan and solve everyday tasks.",
   "start_url": "./",
   "scope": "./",
