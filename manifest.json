@@ -30,7 +30,7 @@
     },
     {
       "src": "screenshots/apna-ai.png",
-      "sizes": "1080x1920",
+      "sizes": "1080x2400",
       "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "APNA AI Assistant"
